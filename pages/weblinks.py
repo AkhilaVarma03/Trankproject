@@ -11,7 +11,7 @@ class weblinkspage:
         self.webdev_list=[self.webdev,self.cms,self.ecom,self.custom_webdev]  
 
 #ui_ux_design
-        self.ui_ux=page.locator('(//a[text()="UI UX Design"])')
+        self.ui_ux=page.locator('//a[@href="https://www.tranktechnologies.com/ui-ux-design-company"]')
         self.mobile_app_des=page.locator('//a[text()="Mobile App Design"]')
         self.responsive_web_design=page.locator('//a[@href="https://www.tranktechnologies.com/responsive-web-design-company"]')
         self.brand_identity_design=page.locator('//a[@href="https://www.tranktechnologies.com/brand-identity-design-services-company"]')
@@ -55,14 +55,8 @@ class weblinkspage:
                     continue
             else:
                 i.click()
-                self.page.wait_for_timeout(2000)
+                self.page.wait_for_timeout(5000)
                 self.page.go_back()      
-            
-    def ui_ux_design_click(self):
-        for i in self.ui_ux_list:
-            i.click()
-            self.page.wait_for_timeout(2000)
-            self.page.go_back()
 
     def app_development_click(self):
         for i in self.app_dev_list:
@@ -70,18 +64,16 @@ class weblinkspage:
                 i.click()
                 self.page.go_back()
                 self.page.locator('(//i[@class="fa fa-chevron-down text-red-2"])[2]').click()
-
-                for k in self.android_dev_dropdown_list:
-                    with self.page.expect_popup() as popup_info:
-                        k.click()
-                        new_tab = popup_info.value
-                        new_tab.wait_for_load_state("load")
-                        print(new_tab.title())
-                        new_tab.close()
-                        continue
+                with self.page.expect_popup() as popup_info:
+                    self.android_dev_dropdown1.click()
+                    new_page = popup_info.value 
+                    new_page.wait_for_load_state("load")
+                    print("The title of the page is:", new_page.title())
+                    new_page.close()
+                    continue
             else:
                 i.click()
-                self.page.wait_for_timeout(2000)
+                self.page.wait_for_timeout(5000)
                 self.page.go_back()
 
 
@@ -91,5 +83,13 @@ class weblinkspage:
             i.click()
             self.page.wait_for_timeout(2000)
             self.page.go_back()
+
+    def ui_ux_design_click(self):
+        for i in self.ui_ux_list:
+            i.scroll_into_view_if_needed(timeout=2000)
+            i.click()
+            self.page.wait_for_load_state("load")
+            self.page.go_back()
+            self.page.wait_for_load_state("load")
 
 

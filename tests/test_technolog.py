@@ -1,7 +1,7 @@
 import pytest
 from pages.technology import technologypage
 
-@pytest.mark.trading
+@pytest.mark.smoke
 def test_ecomdev_clicking(page):
     ecomdev1=technologypage(page)
     ecomdev1.ecomdev_clicking()
